@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="/">
     <title>Asesoría Tributaria | ASEFICONT CH</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,24 +30,24 @@
         </div>
         <div class="container">
             <nav class="nav-container">
-                <a href="index.html" class="logo">
+                <a href="/" class="logo">
                     <img src="img/logo_aseficont_ch.svg" alt="Logo ASEFICONT CH" class="main-logo-img">
                 </a>
                 <button class="menu-hamburger" id="menu-toggle" aria-label="Abrir menú">
                     <span></span><span></span><span></span>
                 </button>
                 <ul class="nav-links" id="nav-links">
-                    <li><a href="index.html#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="/"><i class="fas fa-home"></i> Inicio</a></li>
                     <li class="nav-dropdown">
-                        <a href="index.html#nosotros"><i class="fas fa-users"></i> Quiénes Somos</a><button class="dd-toggle" aria-label="Abrir submenú"><i class="fas fa-chevron-down dd-arrow"></i></button>
+                        <a href="/nosotros/"><i class="fas fa-users"></i> Quiénes Somos</a><button class="dd-toggle" aria-label="Abrir submenú"><i class="fas fa-chevron-down dd-arrow"></i></button>
                         <ul class="dropdown-menu">
-                            <li><a href="historia.html"><i class="fas fa-book-open"></i> Nuestra Historia</a></li>
+                            <li><a href="/nosotros/historia/"><i class="fas fa-book-open"></i> Nuestra Historia</a></li>
                         </ul>
                     </li>
-                    <li><a href="index.html#servicios" class="active"><i class="fas fa-briefcase"></i> Servicios</a></li>
-                    <li><a href="index.html#faq"><i class="fas fa-question-circle"></i> Preguntas</a></li>
-                    <li><a href="media.html"><i class="fas fa-photo-video"></i> Recursos</a></li>
-                    <li><a href="index.html#contacto" class="btn-cta"><i class="fas fa-calendar-check"></i> Consulta Gratuita</a></li>
+                    <li><a href="/servicios/" class="active"><i class="fas fa-briefcase"></i> Servicios</a></li>
+                    <li><a href="/faq/"><i class="fas fa-question-circle"></i> Preguntas</a></li>
+                    <li><a href="/recursos/"><i class="fas fa-photo-video"></i> Recursos</a></li>
+                    <li><a href="/contacto/" class="btn-cta"><i class="fas fa-calendar-check"></i> Consulta Gratuita</a></li>
                     <li class="nav-social-mobile">
                         <p>Síguenos</p>
                         <div class="social-icons">
@@ -67,11 +68,11 @@
             <span></span><span></span><span></span><span></span><span></span>
         </div>
         <div class="container h-hero__content">
-            <a href="index.html#servicios" class="h-breadcrumb"><i class="fas fa-arrow-left"></i> Volver a Servicios</a>
+            <a href="/servicios/" class="h-breadcrumb"><i class="fas fa-arrow-left"></i> Volver a Servicios</a>
             <div class="h-hero__badge"><i class="fas fa-file-invoice-dollar"></i> Servicio especializado · ASEFICONT CH</div>
             <h1>Asesoría<br><span class="h-accent">Tributaria</span></h1>
             <p>Mantén tu empresa al día con sus obligaciones fiscales, mitiga riesgos legales y optimiza tu carga impositiva mediante una planeación estratégica oportuna.</p>
-            <a href="#sv-pilares" class="h-scroll-cta">
+            <a href="/servicios/asesoria-tributaria/#sv-pilares" class="h-scroll-cta">
                 <span>Explorar Servicio</span>
                 <div class="h-scroll-arrow"><i class="fas fa-chevron-down"></i></div>
             </a>
@@ -215,7 +216,7 @@
                 <i class="fas fa-gavel sv-porque__big-icon"></i>
                 <blockquote>"El cumplimiento fiscal no tiene por qué ser un dolor de cabeza. Una estructura tributaria inteligente te permite reinvertir con plena seguridad."</blockquote>
                 <div class="sv-porque__firma">— Equipo ASEFICONT CH</div>
-                <a href="#sv-contacto" class="btn-primary" style="margin-top: 28px; width: 100%; justify-content: center;">
+                <a href="/servicios/asesoria-tributaria/#sv-contacto" class="btn-primary" style="margin-top: 28px; width: 100%; justify-content: center;">
                     <span>Solicitar diagnóstico gratuito</span> <i class="fas fa-arrow-right"></i>
                 </a>
             </div>
@@ -230,8 +231,8 @@
             <h2>¿Deseas evaluar tu situación fiscal?</h2>
             <p>Un especialista tributario revisará tus obligaciones actuales y te brindará orientación sin costo ni compromiso.</p>
             <div class="sv-cta__btns">
-                <a href="index.html#contacto" class="btn-primary"><span>Agendar consultoría gratuita</span> <i class="fas fa-calendar-alt"></i></a>
-                <a href="index.html#servicios" class="btn-outline"><span>Ver todos los servicios</span> <i class="fas fa-arrow-right"></i></a>
+                <a href="/contacto/" class="btn-primary"><span>Agendar consultoría gratuita</span> <i class="fas fa-calendar-alt"></i></a>
+                <a href="/servicios/" class="btn-outline"><span>Ver todos los servicios</span> <i class="fas fa-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -269,7 +270,7 @@
                 <div class="h-footer-cta-col">
                     <p class="h-footer-contact-title">¿Necesitas asesoría?</p>
                     <p class="footer-desc">Agenda una consultoría sin costo desde nuestra página principal.</p>
-                    <a href="index.html#contacto" class="btn-primary" style="margin-top: 16px; width: fit-content;">
+                    <a href="/contacto/" class="btn-primary" style="margin-top: 16px; width: fit-content;">
                         <span>Ir al formulario</span> <i class="fas fa-arrow-right"></i>
                     </a>
                 </div>
@@ -286,6 +287,6 @@
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261202-2"></script>
 </body>
 </html>

@@ -81,10 +81,31 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================
     // 3. SCROLL SUAVE Y LINK ACTIVO
     // =========================================================
+    const sectionPaths = {
+        inicio: '/',
+        nosotros: '/nosotros/',
+        servicios: '/servicios/',
+        faq: '/faq/',
+        contacto: '/contacto/'
+    };
+    const routeSections = {
+        '/nosotros/': 'nosotros',
+        '/servicios/': 'servicios',
+        '/faq/': 'faq',
+        '/contacto/': 'contacto'
+    };
     const setActive = (id) => {
+        const path = sectionPaths[id];
+        if (!path) return;
         document.querySelectorAll('.nav-links a:not(.btn-cta)').forEach(a => {
-            a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+            a.classList.toggle('active', a.getAttribute('href') === path);
         });
+    };
+    const scrollToSection = (id, behavior = 'smooth') => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const offset = document.querySelector('.main-header')?.offsetHeight || 0;
+        window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset, behavior });
     };
 
     document.querySelectorAll('a[href^="#"]').forEach(link => {
@@ -92,23 +113,22 @@ document.addEventListener('DOMContentLoaded', () => {
             const id = link.getAttribute('href').slice(1);
             if (!id) return;
             e.preventDefault();
-            const el = document.getElementById(id);
-            const offset = document.querySelector('.main-header')?.offsetHeight || 0;
-            if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset, behavior: 'smooth' });
+            scrollToSection(id);
             setActive(id);
-            history.pushState(null, '', `#${id}`);
+            history.pushState(null, '', sectionPaths[id] || `#${id}`);
             navLinks?.classList.remove('active');
             menuBtn?.classList.remove('active');
         });
     });
 
-    if (window.location.hash) {
-        const id = window.location.hash.slice(1);
+    const initialSection = routeSections[window.location.pathname] || window.location.hash.slice(1);
+    if (initialSection) {
+        if (window.location.hash && sectionPaths[initialSection]) {
+            history.replaceState(null, '', sectionPaths[initialSection]);
+        }
         setTimeout(() => {
-            const el = document.getElementById(id);
-            const offset = document.querySelector('.main-header')?.offsetHeight || 0;
-            if (el) window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset, behavior: 'auto' });
-            setActive(id);
+            scrollToSection(initialSection, 'auto');
+            setActive(initialSection);
         }, 100);
     }
 

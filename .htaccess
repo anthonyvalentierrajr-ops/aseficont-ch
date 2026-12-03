@@ -1,0 +1,31 @@
+RewriteEngine On
+
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+historia\.html[\s?] [NC]
+RewriteRule ^historia\.html$ /nosotros/historia/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+media\.html[\s?] [NC]
+RewriteRule ^media\.html$ /recursos/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+administrativa\.html[\s?] [NC]
+RewriteRule ^administrativa\.html$ /servicios/gestion-administrativa/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+contable\.html[\s?] [NC]
+RewriteRule ^contable\.html$ /servicios/gestion-contable/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+tributaria\.html[\s?] [NC]
+RewriteRule ^tributaria\.html$ /servicios/asesoria-tributaria/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+financiera\.html[\s?] [NC]
+RewriteRule ^financiera\.html$ /servicios/planeacion-financiera/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+empresariales\.html[\s?] [NC]
+RewriteRule ^empresariales\.html$ /servicios/tramites-empresariales/ [R=301,L]
+
+RewriteRule ^(nosotros|servicios|faq|contacto|recursos)$ /$1/ [R=301,L]
+RewriteRule ^(nosotros/historia|servicios/gestion-administrativa|servicios/gestion-contable|servicios/asesoria-tributaria|servicios/planeacion-financiera|servicios/tramites-empresariales)$ /$1/ [R=301,L]
+
+RewriteRule ^nosotros/historia/$ historia.html [L]
+RewriteRule ^recursos/$ media.html [L]
+RewriteRule ^servicios/gestion-administrativa/$ administrativa.html [L]
+RewriteRule ^servicios/gestion-contable/$ contable.html [L]
+RewriteRule ^servicios/asesoria-tributaria/$ tributaria.html [L]
+RewriteRule ^servicios/planeacion-financiera/$ financiera.html [L]
+RewriteRule ^servicios/tramites-empresariales/$ empresariales.html [L]
+RewriteRule ^(nosotros|servicios|faq|contacto)/$ index.html [L]
